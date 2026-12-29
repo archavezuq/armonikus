@@ -171,7 +171,7 @@ body.pen-on #stage{touch-action:none;cursor:crosshair}
   <div id="viewport"><div id="stage"><div id="scoreHost"></div><svg id="ov"></svg><div id="slots"></div></div></div>
   <div id="report"></div>
   <details class="panel" id="board" open>
-    <summary>Pizarra de notas (no se incluye en la entrega) · v38</summary>
+    <summary>Pizarra de notas (no se incluye en la entrega) · v39</summary>
     <div class="b" style="margin:8px 0"><button id="bdPen">Lápiz</button><button id="bdEr">Borrador</button><span class="bdl">Grosor del lápiz</span><select id="bdW" title="Grosor de la línea"><option value="0.8">Muy fina</option><option value="1.5">Fina</option><option value="2.4" selected>Media</option><option value="4">Gruesa</option><option value="7">Muy gruesa</option><option value="12">Extra gruesa</option></select><span class="bdl">Tamaño del borrador</span><select id="bdEW" title="Tamaño del borrador"><option value="10">Pequeño</option><option value="20" selected>Mediano</option><option value="36">Grande</option><option value="60">Muy grande</option><option value="90">Enorme</option></select><input type="color" id="bdCol" value="#1a1a1a" title="Color"><button id="bdClr">Borrar todo</button></div>
     <canvas id="bdCv"></canvas><div id="bdCur" hidden></div>
   </details>
@@ -299,6 +299,7 @@ body.pen-on #stage{touch-action:none;cursor:crosshair}
     <b>Cómo citar:</b> <span id="citeTxt">Chávez Becerra, A. (2026). <i>Armonikus: escritura a cuatro voces (SATB)</i> [Aplicación web]. https://archavezuq.github.io/armonikus/</span>
     <button id="bCite" type="button">Copiar cita</button>
     <div class="small">Desarrollado por Mtro. Andrés Chávez Becerra. Todos los derechos reservados. Pentagramas con <a href="https://www.vexflow.com" target="_blank" rel="noopener">VexFlow</a> (MIT).</div>
+  <div id="more" style="margin-top:8px;font-size:13px"><b>Otras apps del autor:</b> <a href="https://play.google.com/store/apps/details?id=com.archavez.eartraining" target="_blank" rel="noopener">Audikus</a> <span>(entrenamiento auditivo, en Google Play)</span> · <span>Atrile</span> <span>(próximamente)</span></div>
   <div style="margin-top:6px;font-size:12px;color:#666">Sonidos «de muestras reales»: banco Musyng Kite (licencia CC BY-SA 3.0), distribuido por <a href="https://github.com/gleitz/midi-js-soundfonts" target="_blank" rel="noopener">midi-js-soundfonts</a>.</div>
   </footer>
 </div>
@@ -498,6 +499,9 @@ var I18N_D = {
   "Dar los grados y el cifrado escritos": "Give the written degrees and chord symbols",
   "Añadir acorde": "Add chord",
   "Mantener": "Keep",
+  "Otras apps del autor:": "Other apps by the author:",
+  "(entrenamiento auditivo, en Google Play)": "(ear training, on Google Play)",
+  "(próximamente)": "(coming soon)",
   "Lápiz: aprende de tus correcciones": "Pen: learns from your corrections",
   "muestras": "samples",
   "Reconocí": "Recognized",
