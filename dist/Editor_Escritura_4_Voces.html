@@ -99,6 +99,16 @@ body.pen-on #stage{touch-action:none;cursor:crosshair}
 
 #penFb{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:60;max-width:calc(100vw - 16px);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:8px 10px;background:#eef6ff;border:1px solid #8fb8e6;border-radius:12px;font-size:13px;box-shadow:0 4px 18px rgba(0,0,0,.25)}#penFb[hidden],#penBar[hidden]{display:none!important}#penFb button.pfb{padding:2px 5px;display:flex;align-items:center}#penFb button.pfb svg{height:26px;width:auto}
 
+#tipM{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
+#tipM[hidden]{display:none}
+#tipM .tipc{background:#fff;border-radius:12px;max-width:420px;width:100%;padding:20px 22px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:15px;line-height:1.45}
+#tipM h3{margin:0 0 8px;font-size:18px}
+#tipM p{margin:0 0 14px}
+#tipM .tipb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#tipM .tipb a,#tipM .tipb button{flex:1 1 180px;text-align:center;padding:10px 12px;border-radius:8px;border:1px solid #2a6;background:#2a6;color:#fff;font-size:14px;text-decoration:none;cursor:pointer}
+#tipM .tipb button{background:#fff;color:#164}
+#tipM .tipx{display:block;margin:0 auto;border:0;background:none;color:#555;text-decoration:underline;cursor:pointer;font-size:13px}
+
 </style>
 </head>
 <body>
@@ -171,7 +181,7 @@ body.pen-on #stage{touch-action:none;cursor:crosshair}
   <div id="viewport"><div id="stage"><div id="scoreHost"></div><svg id="ov"></svg><div id="slots"></div></div></div>
   <div id="report"></div>
   <details class="panel" id="board" open>
-    <summary>Pizarra de notas (no se incluye en la entrega) · v41</summary>
+    <summary>Pizarra de notas (no se incluye en la entrega) · v42</summary>
     <div class="b" style="margin:8px 0"><button id="bdPen">Lápiz</button><button id="bdEr">Borrador</button><span class="bdl">Grosor del lápiz</span><select id="bdW" title="Grosor de la línea"><option value="0.8">Muy fina</option><option value="1.5">Fina</option><option value="2.4" selected>Media</option><option value="4">Gruesa</option><option value="7">Muy gruesa</option><option value="12">Extra gruesa</option></select><span class="bdl">Tamaño del borrador</span><select id="bdEW" title="Tamaño del borrador"><option value="10">Pequeño</option><option value="20" selected>Mediano</option><option value="36">Grande</option><option value="60">Muy grande</option><option value="90">Enorme</option></select><input type="color" id="bdCol" value="#1a1a1a" title="Color"><button id="bdClr">Borrar todo</button></div>
     <canvas id="bdCv"></canvas><div id="bdCur" hidden></div>
   </details>
@@ -295,6 +305,12 @@ body.pen-on #stage{touch-action:none;cursor:crosshair}
       <p class="flowcap">La línea punteada indica un movimiento posible pero menos frecuente.</p>
     </div>
   </details>
+<div id="tipM" hidden role="dialog" aria-modal="true" aria-labelledby="tipMt"><div class="tipc">
+  <h3 id="tipMt">☕ ¿Te sirvió Armonikus?</h3>
+  <p>Armonikus es gratuito y seguirá siéndolo. Si quieres apoyar su desarrollo y nuevas herramientas de educación musical, puedes invitarme a un café.</p>
+  <div class="tipb"><a id="tipK" href="https://ko-fi.com/archavez" target="_blank" rel="noopener">Invitar un café (Ko-fi)</a><button id="tipB" type="button">Copiar llave Bre-B (Colombia)</button></div>
+  <button id="tipX" type="button" class="tipx">Ahora no, gracias</button>
+</div></div>
   <footer id="cite">
     <b>Cómo citar:</b> <span id="citeTxt">Chávez Becerra, A. (2026). <i>Armonikus: escritura a cuatro voces (SATB)</i> [Aplicación web]. https://archavezuq.github.io/armonikus/</span>
     <button id="bCite" type="button">Copiar cita</button>
@@ -507,6 +523,11 @@ var I18N_D = {
   "(desde cualquier país)": "(from any country)",
   "Desde Colombia, con Bre-B:": "From Colombia, with Bre-B:",
   "Copiar llave": "Copy key",
+  "☕ ¿Te sirvió Armonikus?": "☕ Did Armonikus help you?",
+  "Armonikus es gratuito y seguirá siéndolo. Si quieres apoyar su desarrollo y nuevas herramientas de educación musical, puedes invitarme a un café.": "Armonikus is free and will stay free. If you would like to support its development and new music education tools, you can buy me a coffee.",
+  "Invitar un café (Ko-fi)": "Buy me a coffee (Ko-fi)",
+  "Copiar llave Bre-B (Colombia)": "Copy Bre-B key (Colombia)",
+  "Ahora no, gracias": "Not now, thanks",
   "Llave Bre-B copiada.": "Bre-B key copied.",
   "Lápiz: aprende de tus correcciones": "Pen: learns from your corrections",
   "muestras": "samples",
@@ -2772,6 +2793,24 @@ function loadCode(str) {
     msg((S.etitle ? S.etitle + ': ' : '') + 'ejercicio cargado.' + (S.lock && S.noS ? ' Escribe las cuatro voces sobre los grados y el cifrado dados.' : S.lock ? ' Completa ' + [1, 2, 3].filter(function (i) { return !isLk(i); }).map(function (i) { return VOICES[i].n; }).join(', ').replace(/, ([^,]*)$/, ' y $1') + (S.lockC ? '.' : ', y pon grados y cifrado.') : ''), true);
   } catch (e) { msg('El código no es válido. Cópialo completo, tal como lo dejó el docente.'); }
 }
+
+var TIPKEY = 'armonikus_tip_day';
+function tipClose() { $('tipM').hidden = true; }
+function tipMaybe() {
+  try {
+    var d = new Date().toISOString().slice(0, 10);
+    if (localStorage.getItem(TIPKEY) === d) return;
+    localStorage.setItem(TIPKEY, d);
+  } catch (e) { if (window.__tipShown) return; window.__tipShown = 1; }
+  setTimeout(function () { $('tipM').hidden = false; $('tipX').focus(); }, 1500);
+}
+$('tipX').addEventListener('click', tipClose);
+$('tipK').addEventListener('click', tipClose);
+$('tipM').addEventListener('click', function (e) { if (e.target === this) tipClose(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('tipM').hidden) tipClose(); });
+$('tipB').addEventListener('click', function () { $('bBreb').click(); tipClose(); });
+$('bPng').addEventListener('click', tipMaybe);
+$('bXml').addEventListener('click', tipMaybe);
 
 $('bBreb').addEventListener('click', function () {
   var tx = $('brebKey').textContent.trim();

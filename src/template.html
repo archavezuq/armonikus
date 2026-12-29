@@ -78,7 +78,7 @@
   <div id="viewport"><div id="stage"><div id="scoreHost"></div><svg id="ov"></svg><div id="slots"></div></div></div>
   <div id="report"></div>
   <details class="panel" id="board" open>
-    <summary>Pizarra de notas (no se incluye en la entrega) · v41</summary>
+    <summary>Pizarra de notas (no se incluye en la entrega) · v42</summary>
     <div class="b" style="margin:8px 0"><button id="bdPen">Lápiz</button><button id="bdEr">Borrador</button><span class="bdl">Grosor del lápiz</span><select id="bdW" title="Grosor de la línea"><option value="0.8">Muy fina</option><option value="1.5">Fina</option><option value="2.4" selected>Media</option><option value="4">Gruesa</option><option value="7">Muy gruesa</option><option value="12">Extra gruesa</option></select><span class="bdl">Tamaño del borrador</span><select id="bdEW" title="Tamaño del borrador"><option value="10">Pequeño</option><option value="20" selected>Mediano</option><option value="36">Grande</option><option value="60">Muy grande</option><option value="90">Enorme</option></select><input type="color" id="bdCol" value="#1a1a1a" title="Color"><button id="bdClr">Borrar todo</button></div>
     <canvas id="bdCv"></canvas><div id="bdCur" hidden></div>
   </details>
@@ -202,6 +202,12 @@
       <p class="flowcap">La línea punteada indica un movimiento posible pero menos frecuente.</p>
     </div>
   </details>
+<div id="tipM" hidden role="dialog" aria-modal="true" aria-labelledby="tipMt"><div class="tipc">
+  <h3 id="tipMt">☕ ¿Te sirvió Armonikus?</h3>
+  <p>Armonikus es gratuito y seguirá siéndolo. Si quieres apoyar su desarrollo y nuevas herramientas de educación musical, puedes invitarme a un café.</p>
+  <div class="tipb"><a id="tipK" href="https://ko-fi.com/archavez" target="_blank" rel="noopener">Invitar un café (Ko-fi)</a><button id="tipB" type="button">Copiar llave Bre-B (Colombia)</button></div>
+  <button id="tipX" type="button" class="tipx">Ahora no, gracias</button>
+</div></div>
   <footer id="cite">
     <b>Cómo citar:</b> <span id="citeTxt">Chávez Becerra, A. (2026). <i>Armonikus: escritura a cuatro voces (SATB)</i> [Aplicación web]. https://archavezuq.github.io/armonikus/</span>
     <button id="bCite" type="button">Copiar cita</button>

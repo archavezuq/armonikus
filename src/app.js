@@ -2005,6 +2005,24 @@ function loadCode(str) {
   } catch (e) { msg('El código no es válido. Cópialo completo, tal como lo dejó el docente.'); }
 }
 
+var TIPKEY = 'armonikus_tip_day';
+function tipClose() { $('tipM').hidden = true; }
+function tipMaybe() {
+  try {
+    var d = new Date().toISOString().slice(0, 10);
+    if (localStorage.getItem(TIPKEY) === d) return;
+    localStorage.setItem(TIPKEY, d);
+  } catch (e) { if (window.__tipShown) return; window.__tipShown = 1; }
+  setTimeout(function () { $('tipM').hidden = false; $('tipX').focus(); }, 1500);
+}
+$('tipX').addEventListener('click', tipClose);
+$('tipK').addEventListener('click', tipClose);
+$('tipM').addEventListener('click', function (e) { if (e.target === this) tipClose(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('tipM').hidden) tipClose(); });
+$('tipB').addEventListener('click', function () { $('bBreb').click(); tipClose(); });
+$('bPng').addEventListener('click', tipMaybe);
+$('bXml').addEventListener('click', tipMaybe);
+
 $('bBreb').addEventListener('click', function () {
   var tx = $('brebKey').textContent.trim();
   function fb() { var r = document.createRange(); r.selectNodeContents($('brebKey')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); msg('Llave Bre-B copiada.', true); } catch (e) { msg('Selecciona la llave y cópiala.'); } }
