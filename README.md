@@ -8,6 +8,7 @@ Es un solo archivo HTML autocontenido: `dist/Editor_Escritura_4_Voces.html`. La 
 
 ## Qué hace
 
+- Tutorial paso a paso (español e inglés) que resalta cada herramienta en la página. Se abre solo la primera vez que alguien entra, y el botón «📖 Tutorial» (arriba a la derecha) permite verlo de nuevo. El aviso de «ya visto» se guarda en el navegador (`armonikus_tut_seen`).
 - Gran pentagrama con 30 armaduras (mayores y menores) y compases 4/4, 3/4, 2/4, 2/2 y 6/8.
 - Modo lápiz (iPad/tableta): dibuja la nota a mano (cabeza, plica, corchete, puntillo) y la app reconoce la figura (redonda, blanca, negra, corchea, semicorchea y puntillos).
 - Mapa de progresiones armónicas (mayor y menor, con cadencia plagal y rota) al final de la página.

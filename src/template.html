@@ -10,7 +10,7 @@
 </head>
 <body>
 <div id="app">
-  <div id="langSw" role="group" aria-label="Language"><button data-l="es" class="on" title="Español">ES</button><button data-l="en" title="English">EN</button></div>
+  <div id="topR"><button id="bTut" type="button" title="Ver el tutorial de Armonikus">📖 Tutorial</button><div id="langSw" role="group" aria-label="Language"><button data-l="es" class="on" title="Español">ES</button><button data-l="en" title="English">EN</button></div></div>
   <h1>Armonikus <span style="font-weight:400;color:var(--mut)">· Escritura a cuatro voces (SATB)</span></h1>
   <p class="sub">Desarrollado por Mtro. Andrés Chávez. Escribe tu ejercicio, descárgalo y súbelo en la tarea.</p>
 
@@ -26,9 +26,10 @@
       <li>Escribe tu nombre y pulsa <i>Descargar imagen (PNG)</i> o <i>Imprimir / guardar PDF</i>. Sube ese archivo en la tarea de Moodle.</li>
     </ol>
     <p>Atajos: teclas 1, 2, 3, 4 cambian de voz · Ctrl+Z deshace · Ctrl+Y rehace.</p>
+    <p>¿Primera vez? Pulsa <b>📖 Tutorial</b> (arriba a la derecha) para ver un recorrido paso a paso por todas las herramientas.</p>
   </details>
 
-  <div class="panel">
+  <div class="panel" id="pInfo">
     <div class="row">
       <label class="grp"><span class="t">Nombre del estudiante</span><input type="text" id="iName" size="26" autocomplete="off"></label>
       <label class="grp"><span class="t">Grupo</span><input type="text" id="iGroup" size="8" autocomplete="off"></label>
@@ -37,7 +38,7 @@
   </div>
 
   <div class="panel" id="tools">
-    <div class="row">
+    <div class="row" id="rSetup">
       <label class="grp"><span class="t">Tonalidad (armadura)</span><select id="sKey"></select></label>
       <label class="grp"><span class="t">Compás</span><select id="sTime"><option>4/4</option><option>3/4</option><option>2/4</option><option>2/2</option><option>6/8</option></select></label>
       <label class="grp"><span class="t">Anacrusa (antecompás)</span><select id="sPick"><option value="0">Sin anacrusa</option></select></label>
@@ -49,16 +50,16 @@
       <label class="chk"><input type="checkbox" id="cLines" checked> Líneas en grados mayores (IV, V…)</label>
     </div>
     <div class="row">
-      <div class="grp"><span class="t">Voz</span><div class="b" id="bVoice"></div></div>
-      <div class="grp"><span class="t">Voz</span><div class="b"><button id="bMic" title="Dicta la nota y la altura, por ejemplo «sol 4». También: «alto», «negra», «silencio», «deshacer»">🎤 Dictar notas</button><select id="sMicLang" title="Idioma del dictado"><option value="es-CO">Español</option><option value="en-US">English</option></select></div></div>
+      <div class="grp" id="gVoice"><span class="t">Voz</span><div class="b" id="bVoice"></div></div>
+      <div class="grp" id="gMic"><span class="t">Voz</span><div class="b"><button id="bMic" title="Dicta la nota y la altura, por ejemplo «sol 4». También: «alto», «negra», «silencio», «deshacer»">🎤 Dictar notas</button><select id="sMicLang" title="Idioma del dictado"><option value="es-CO">Español</option><option value="en-US">English</option></select></div></div>
     </div>
     <div class="row">
-      <div class="grp"><span class="t">Escuchar</span><div class="b"><button id="bPlay">▶ Escuchar</button><select id="sInst" title="Instrumento"></select><label class="chk" title="Negras por minuto">Tempo <input type="number" id="nBpm" min="40" max="160" value="76"></label><label class="chk" title="Deja vacío para escuchar todo el ejercicio">Desde el compás <input type="number" id="nFrom" min="1" max="99" style="width:56px"></label><label class="chk" title="Deja vacío para escuchar hasta el final">hasta <input type="number" id="nTo" min="1" max="99" style="width:56px"></label></div></div>
-      <div class="grp"><span class="t">Revisión</span><div class="b"><button id="bCheck">Revisar errores</button></div></div>
-      <div class="grp"><span class="t">Entregar</span><div class="b"><button id="bPng" class="big">Descargar imagen (PNG)</button><button id="bPrint">Imprimir / guardar PDF</button><button id="bXml" title="Archivo MusicXML para abrir en MuseScore, Finale, Sibelius, Dorico…">Descargar MusicXML</button></div></div>
-      <div class="grp"><span class="t">Continuar después</span><div class="b"><button id="bSave">Guardar trabajo</button><button id="bOpen" title="Abre un archivo .json o un PNG descargado de esta página">Abrir trabajo (.json o PNG)</button><input type="file" id="fOpen" accept=".json,application/json,.png,image/png" hidden></div></div>
+      <div class="grp" id="gPlay"><span class="t">Escuchar</span><div class="b"><button id="bPlay">▶ Escuchar</button><select id="sInst" title="Instrumento"></select><label class="chk" title="Negras por minuto">Tempo <input type="number" id="nBpm" min="40" max="160" value="76"></label><label class="chk" title="Deja vacío para escuchar todo el ejercicio">Desde el compás <input type="number" id="nFrom" min="1" max="99" style="width:56px"></label><label class="chk" title="Deja vacío para escuchar hasta el final">hasta <input type="number" id="nTo" min="1" max="99" style="width:56px"></label></div></div>
+      <div class="grp" id="gCheck"><span class="t">Revisión</span><div class="b"><button id="bCheck">Revisar errores</button></div></div>
+      <div class="grp" id="gDeliver"><span class="t">Entregar</span><div class="b"><button id="bPng" class="big">Descargar imagen (PNG)</button><button id="bPrint">Imprimir / guardar PDF</button><button id="bXml" title="Archivo MusicXML para abrir en MuseScore, Finale, Sibelius, Dorico…">Descargar MusicXML</button></div></div>
+      <div class="grp" id="gSave"><span class="t">Continuar después</span><div class="b"><button id="bSave">Guardar trabajo</button><button id="bOpen" title="Abre un archivo .json o un PNG descargado de esta página">Abrir trabajo (.json o PNG)</button><input type="file" id="fOpen" accept=".json,application/json,.png,image/png" hidden></div></div>
     </div>
-    <div class="row">
+    <div class="row" id="rLoad">
       <label class="grp"><span class="t">Cargar ejercicio (código del docente)</span><span class="b"><input type="text" id="iCode" placeholder="Pega aquí el código" style="width:min(420px,70vw)"><button id="bLoad">Cargar</button><button id="bNew" title="Borra este ejercicio y desbloquea las voces para empezar uno propio">Reiniciar este ejercicio</button></span></label>
     </div>
   </div>
@@ -78,7 +79,7 @@
   <div id="viewport"><div id="stage"><div id="scoreHost"></div><svg id="ov"></svg><div id="slots"></div></div></div>
   <div id="report"></div>
   <details class="panel" id="board" open>
-    <summary>Pizarra de notas (no se incluye en la entrega) · v42</summary>
+    <summary>Pizarra de notas (no se incluye en la entrega) · v43</summary>
     <div class="b" style="margin:8px 0"><button id="bdPen">Lápiz</button><button id="bdEr">Borrador</button><span class="bdl">Grosor del lápiz</span><select id="bdW" title="Grosor de la línea"><option value="0.8">Muy fina</option><option value="1.5">Fina</option><option value="2.4" selected>Media</option><option value="4">Gruesa</option><option value="7">Muy gruesa</option><option value="12">Extra gruesa</option></select><span class="bdl">Tamaño del borrador</span><select id="bdEW" title="Tamaño del borrador"><option value="10">Pequeño</option><option value="20" selected>Mediano</option><option value="36">Grande</option><option value="60">Muy grande</option><option value="90">Enorme</option></select><input type="color" id="bdCol" value="#1a1a1a" title="Color"><button id="bdClr">Borrar todo</button></div>
     <canvas id="bdCv"></canvas><div id="bdCur" hidden></div>
   </details>
@@ -202,6 +203,7 @@
       <p class="flowcap">La línea punteada indica un movimiento posible pero menos frecuente.</p>
     </div>
   </details>
+<div id="tutM" hidden role="dialog" aria-labelledby="tutT"><div id="tutC" class="tutc"></div></div>
 <div id="tipM" hidden role="dialog" aria-modal="true" aria-labelledby="tipMt"><div class="tipc">
   <h3 id="tipMt">☕ ¿Te sirvió Armonikus?</h3>
   <p>Armonikus es gratuito y seguirá siéndolo. Si quieres apoyar su desarrollo y nuevas herramientas de educación musical, puedes invitarme a un café.</p>

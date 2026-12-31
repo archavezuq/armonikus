@@ -109,11 +109,43 @@ body.pen-on #stage{touch-action:none;cursor:crosshair}
 #tipM .tipb button{background:#fff;color:#164}
 #tipM .tipx{display:block;margin:0 auto;border:0;background:none;color:#555;text-decoration:underline;cursor:pointer;font-size:13px}
 
+#topR{float:right;display:flex;gap:8px;align-items:flex-start;margin:2px 0 0 8px}
+#topR #langSw{float:none;margin:0}
+#bTut{padding:3px 10px;font-size:12px;font-weight:700;border-radius:6px;min-height:0;border-color:#e8590c;color:#b8430a;background:#fff4ec}
+#bTut:hover{background:#ffe6d5}
+
+#tutM{position:fixed;inset:0;z-index:220;display:flex;align-items:flex-end;justify-content:center;padding:8px;pointer-events:none}
+#tutM[hidden]{display:none}
+#tutM.mid{align-items:center;background:rgba(0,0,0,.5);pointer-events:auto;padding:16px}
+.tutc{pointer-events:auto;display:flex;flex-direction:column;background:#fff;border-radius:14px;width:min(580px,100%);max-height:46vh;overflow:hidden;padding:14px 18px 12px;box-shadow:0 10px 34px rgba(0,0,0,.38);border:2px solid #e8590c;font-size:14px;line-height:1.45}
+#tutM.mid .tutc{max-height:88vh;border-width:1px;border-color:#c9d1dc;padding:20px 24px 16px}
+.tutc .tn{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--mut);margin-bottom:6px}
+.tutc .tx{border:0;background:none;font-size:20px;line-height:1;padding:0 4px;color:#555}
+.tutc .tbar{height:4px;background:#e5e9ef;border-radius:3px;margin:0 0 10px;overflow:hidden}
+.tutc .tbar i{display:block;height:100%;background:#e8590c;transition:width .25s}
+.tutc h3{margin:0 0 6px;font-size:17px}
+#tutM.mid .tutc h3{font-size:21px}
+.tutc p{margin:0 0 8px}
+.tutc ul{list-style:none;margin:0 0 6px;padding:0}
+.tutc li{display:flex;gap:8px;align-items:baseline;margin:5px 0}
+.tutc .tc{flex:none;display:inline-block;min-width:34px;padding:1px 7px;border:1px solid #b9c2cf;border-radius:6px;background:#f4f6fa;font-weight:600;font-size:13px;text-align:center;white-space:nowrap}
+.tutc .tf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.tutc .tf .tb{display:flex;gap:6px}
+.tutc .tskip{border:0;background:none;color:#555;text-decoration:underline;padding:4px 2px;font-size:13px}
+.tutc button.big{padding:7px 16px}
+.tut-hl{outline:3px solid #e8590c!important;outline-offset:3px;border-radius:8px;animation:tutp 1.4s ease-in-out infinite}
+@keyframes tutp{0%,100%{outline-color:#e8590c}50%{outline-color:#ffb27d}}
+@media (prefers-reduced-motion:reduce){.tut-hl{animation:none}}
+@media print{#tutM,#topR{display:none!important}}
+
+.tutc .tbody{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+.tutc .tn,.tutc .tbar,.tutc .tf{flex:none}
+
 </style>
 </head>
 <body>
 <div id="app">
-  <div id="langSw" role="group" aria-label="Language"><button data-l="es" class="on" title="Español">ES</button><button data-l="en" title="English">EN</button></div>
+  <div id="topR"><button id="bTut" type="button" title="Ver el tutorial de Armonikus">📖 Tutorial</button><div id="langSw" role="group" aria-label="Language"><button data-l="es" class="on" title="Español">ES</button><button data-l="en" title="English">EN</button></div></div>
   <h1>Armonikus <span style="font-weight:400;color:var(--mut)">· Escritura a cuatro voces (SATB)</span></h1>
   <p class="sub">Desarrollado por Mtro. Andrés Chávez. Escribe tu ejercicio, descárgalo y súbelo en la tarea.</p>
 
@@ -129,9 +161,10 @@ body.pen-on #stage{touch-action:none;cursor:crosshair}
       <li>Escribe tu nombre y pulsa <i>Descargar imagen (PNG)</i> o <i>Imprimir / guardar PDF</i>. Sube ese archivo en la tarea de Moodle.</li>
     </ol>
     <p>Atajos: teclas 1, 2, 3, 4 cambian de voz · Ctrl+Z deshace · Ctrl+Y rehace.</p>
+    <p>¿Primera vez? Pulsa <b>📖 Tutorial</b> (arriba a la derecha) para ver un recorrido paso a paso por todas las herramientas.</p>
   </details>
 
-  <div class="panel">
+  <div class="panel" id="pInfo">
     <div class="row">
       <label class="grp"><span class="t">Nombre del estudiante</span><input type="text" id="iName" size="26" autocomplete="off"></label>
       <label class="grp"><span class="t">Grupo</span><input type="text" id="iGroup" size="8" autocomplete="off"></label>
@@ -140,7 +173,7 @@ body.pen-on #stage{touch-action:none;cursor:crosshair}
   </div>
 
   <div class="panel" id="tools">
-    <div class="row">
+    <div class="row" id="rSetup">
       <label class="grp"><span class="t">Tonalidad (armadura)</span><select id="sKey"></select></label>
       <label class="grp"><span class="t">Compás</span><select id="sTime"><option>4/4</option><option>3/4</option><option>2/4</option><option>2/2</option><option>6/8</option></select></label>
       <label class="grp"><span class="t">Anacrusa (antecompás)</span><select id="sPick"><option value="0">Sin anacrusa</option></select></label>
@@ -152,16 +185,16 @@ body.pen-on #stage{touch-action:none;cursor:crosshair}
       <label class="chk"><input type="checkbox" id="cLines" checked> Líneas en grados mayores (IV, V…)</label>
     </div>
     <div class="row">
-      <div class="grp"><span class="t">Voz</span><div class="b" id="bVoice"></div></div>
-      <div class="grp"><span class="t">Voz</span><div class="b"><button id="bMic" title="Dicta la nota y la altura, por ejemplo «sol 4». También: «alto», «negra», «silencio», «deshacer»">🎤 Dictar notas</button><select id="sMicLang" title="Idioma del dictado"><option value="es-CO">Español</option><option value="en-US">English</option></select></div></div>
+      <div class="grp" id="gVoice"><span class="t">Voz</span><div class="b" id="bVoice"></div></div>
+      <div class="grp" id="gMic"><span class="t">Voz</span><div class="b"><button id="bMic" title="Dicta la nota y la altura, por ejemplo «sol 4». También: «alto», «negra», «silencio», «deshacer»">🎤 Dictar notas</button><select id="sMicLang" title="Idioma del dictado"><option value="es-CO">Español</option><option value="en-US">English</option></select></div></div>
     </div>
     <div class="row">
-      <div class="grp"><span class="t">Escuchar</span><div class="b"><button id="bPlay">▶ Escuchar</button><select id="sInst" title="Instrumento"></select><label class="chk" title="Negras por minuto">Tempo <input type="number" id="nBpm" min="40" max="160" value="76"></label><label class="chk" title="Deja vacío para escuchar todo el ejercicio">Desde el compás <input type="number" id="nFrom" min="1" max="99" style="width:56px"></label><label class="chk" title="Deja vacío para escuchar hasta el final">hasta <input type="number" id="nTo" min="1" max="99" style="width:56px"></label></div></div>
-      <div class="grp"><span class="t">Revisión</span><div class="b"><button id="bCheck">Revisar errores</button></div></div>
-      <div class="grp"><span class="t">Entregar</span><div class="b"><button id="bPng" class="big">Descargar imagen (PNG)</button><button id="bPrint">Imprimir / guardar PDF</button><button id="bXml" title="Archivo MusicXML para abrir en MuseScore, Finale, Sibelius, Dorico…">Descargar MusicXML</button></div></div>
-      <div class="grp"><span class="t">Continuar después</span><div class="b"><button id="bSave">Guardar trabajo</button><button id="bOpen" title="Abre un archivo .json o un PNG descargado de esta página">Abrir trabajo (.json o PNG)</button><input type="file" id="fOpen" accept=".json,application/json,.png,image/png" hidden></div></div>
+      <div class="grp" id="gPlay"><span class="t">Escuchar</span><div class="b"><button id="bPlay">▶ Escuchar</button><select id="sInst" title="Instrumento"></select><label class="chk" title="Negras por minuto">Tempo <input type="number" id="nBpm" min="40" max="160" value="76"></label><label class="chk" title="Deja vacío para escuchar todo el ejercicio">Desde el compás <input type="number" id="nFrom" min="1" max="99" style="width:56px"></label><label class="chk" title="Deja vacío para escuchar hasta el final">hasta <input type="number" id="nTo" min="1" max="99" style="width:56px"></label></div></div>
+      <div class="grp" id="gCheck"><span class="t">Revisión</span><div class="b"><button id="bCheck">Revisar errores</button></div></div>
+      <div class="grp" id="gDeliver"><span class="t">Entregar</span><div class="b"><button id="bPng" class="big">Descargar imagen (PNG)</button><button id="bPrint">Imprimir / guardar PDF</button><button id="bXml" title="Archivo MusicXML para abrir en MuseScore, Finale, Sibelius, Dorico…">Descargar MusicXML</button></div></div>
+      <div class="grp" id="gSave"><span class="t">Continuar después</span><div class="b"><button id="bSave">Guardar trabajo</button><button id="bOpen" title="Abre un archivo .json o un PNG descargado de esta página">Abrir trabajo (.json o PNG)</button><input type="file" id="fOpen" accept=".json,application/json,.png,image/png" hidden></div></div>
     </div>
-    <div class="row">
+    <div class="row" id="rLoad">
       <label class="grp"><span class="t">Cargar ejercicio (código del docente)</span><span class="b"><input type="text" id="iCode" placeholder="Pega aquí el código" style="width:min(420px,70vw)"><button id="bLoad">Cargar</button><button id="bNew" title="Borra este ejercicio y desbloquea las voces para empezar uno propio">Reiniciar este ejercicio</button></span></label>
     </div>
   </div>
@@ -181,7 +214,7 @@ body.pen-on #stage{touch-action:none;cursor:crosshair}
   <div id="viewport"><div id="stage"><div id="scoreHost"></div><svg id="ov"></svg><div id="slots"></div></div></div>
   <div id="report"></div>
   <details class="panel" id="board" open>
-    <summary>Pizarra de notas (no se incluye en la entrega) · v42</summary>
+    <summary>Pizarra de notas (no se incluye en la entrega) · v43</summary>
     <div class="b" style="margin:8px 0"><button id="bdPen">Lápiz</button><button id="bdEr">Borrador</button><span class="bdl">Grosor del lápiz</span><select id="bdW" title="Grosor de la línea"><option value="0.8">Muy fina</option><option value="1.5">Fina</option><option value="2.4" selected>Media</option><option value="4">Gruesa</option><option value="7">Muy gruesa</option><option value="12">Extra gruesa</option></select><span class="bdl">Tamaño del borrador</span><select id="bdEW" title="Tamaño del borrador"><option value="10">Pequeño</option><option value="20" selected>Mediano</option><option value="36">Grande</option><option value="60">Muy grande</option><option value="90">Enorme</option></select><input type="color" id="bdCol" value="#1a1a1a" title="Color"><button id="bdClr">Borrar todo</button></div>
     <canvas id="bdCv"></canvas><div id="bdCur" hidden></div>
   </details>
@@ -305,6 +338,7 @@ body.pen-on #stage{touch-action:none;cursor:crosshair}
       <p class="flowcap">La línea punteada indica un movimiento posible pero menos frecuente.</p>
     </div>
   </details>
+<div id="tutM" hidden role="dialog" aria-labelledby="tutT"><div id="tutC" class="tutc"></div></div>
 <div id="tipM" hidden role="dialog" aria-modal="true" aria-labelledby="tipMt"><div class="tipc">
   <h3 id="tipMt">☕ ¿Te sirvió Armonikus?</h3>
   <p>Armonikus es gratuito y seguirá siéndolo. Si quieres apoyar su desarrollo y nuevas herramientas de educación musical, puedes invitarme a un café.</p>
@@ -345,6 +379,9 @@ var I18N_D = {
   "· Escritura a cuatro voces (SATB)": "· Four-part writing (SATB)",
   "Desarrollado por Mtro. Andrés Chávez. Escribe tu ejercicio, descárgalo y súbelo en la tarea.": "Developed by Mtro. Andrés Chávez. Write your exercise, download it and upload it to the assignment.",
   "¿Cómo se usa?": "How to use it",
+  "Ver el tutorial de Armonikus": "Watch the Armonikus tutorial",
+  "¿Primera vez? Pulsa": "First time here? Press",
+  "(arriba a la derecha) para ver un recorrido paso a paso por todas las herramientas.": "(top right) for a step-by-step tour of every tool.",
   "Si el docente dejó un": "If the teacher left an",
   "código de ejercicio": "exercise code",
   ", pégalo en «Cargar ejercicio» y pulsa": ", paste it into «Load exercise» and press",
@@ -2184,6 +2221,7 @@ function setLang(l, user) {
   i18nApply();
   if (user) { var ml = $('sMicLang'); if (ml) { ml.value = LANG === 'en' ? 'en-US' : 'es-CO'; MIC.lang = ml.value; try { localStorage.setItem('armonikus_mic_lang', ml.value); } catch (e) { } if (MIC.on) { toggleMic(); toggleMic(); } } }
   if (layout) refresh();
+  tutRefresh();
   msg('');
 }
 function refresh() {
@@ -2825,6 +2863,162 @@ $('bCite').addEventListener('click', function () {
 });
 
 
+/* ================= tutorial de primer uso ================= */
+var TUT_KEY = 'armonikus_tut_seen';
+var TUT_STEPS = [
+  { mid: 1,
+    es: { h: 'Bienvenido a Armonikus', p: ['Aquí escribes ejercicios de armonía a cuatro voces (soprano, alto, tenor y bajo) con sus grados y su cifrado, los escuchas, los revisas y los descargas para entregarlos.', 'Este recorrido dura unos 3 minutos: explica cada herramienta y la resalta en la página. Puedes cerrarlo cuando quieras y volver a verlo con el botón «📖 Tutorial», arriba a la derecha.'] },
+    en: { h: 'Welcome to Armonikus', p: ['Here you write four-part harmony exercises (soprano, alto, tenor and bass) with their degrees and chord symbols, listen to them, check them and download them to hand in.', 'This tour takes about 3 minutes: it explains every tool and highlights it on the page. You can close it at any time and watch it again with the «📖 Tutorial» button, top right.'] } },
+  { t: ['#pInfo'],
+    es: { h: 'Tus datos', p: ['Escribe tu nombre, grupo y fecha. Salen impresos en la imagen y en el PDF que entregas.'] },
+    en: { h: 'Your details', p: ['Type your name, group and date. They are printed on the image and on the PDF you hand in.'] } },
+  { t: ['#rSetup'],
+    es: { h: 'Configura el ejercicio', p: ['Si el docente te dio un código, ve al paso «Continuar después y cargar ejercicios». Si no, empieza aquí:'],
+      l: [['Tonalidad', 'la armadura: 30 tonalidades, mayores y menores.'], ['Compás', '4/4, 3/4, 2/4, 2/2 o 6/8.'], ['Anacrusa', 'un antecompás opcional, de corchea a blanca con puntillo.'], ['N.º de compases', 'de 1 a 16.'], ['Compases por sistema', 'cuántos compases caben en cada renglón.']] },
+    en: { h: 'Set up the exercise', p: ['If your teacher gave you a code, go to the step «Continue later and load exercises». Otherwise, start here:'],
+      l: [['Key', 'the key signature: 30 keys, major and minor.'], ['Time signature', '4/4, 3/4, 2/4, 2/2 or 6/8.'], ['Pickup', 'an optional pickup measure, from an eighth note to a dotted half note.'], ['No. of measures', 'from 1 to 16.'], ['Measures per system', 'how many measures fit on each line.']] } },
+  { t: ['#gTc', '#gKc', '#gBr', '#cLines'],
+    es: { h: 'Cambios de compás y de tonalidad', p: ['Cada cambio que añades aparece como un botón con ✕ para quitarlo.'],
+      l: [['Cambio de compás', 'desde el compás que indiques cambia la signatura. Elige el compás y pulsa Añadir.'], ['Cambio de tonalidad', 'la armadura cambia desde ese compás, con becuadros que cancelan la anterior; los grados y la revisión usan la nueva tonalidad.'], ['Doble barra', 'pone una doble barra y empieza otro ejercicio en la misma hoja, con su propia tonalidad y anacrusa.'], ['Líneas', 'marca con una línea los grados mayores (IV y V en modo mayor; III, V y VI en menor).']] },
+    en: { h: 'Time and key changes', p: ['Each change you add shows up as a button with ✕ to remove it.'],
+      l: [['Time signature change', 'from the measure you choose, the time signature changes. Pick the new meter and press Add.'], ['Key change', 'the key signature changes from that measure, with naturals cancelling the old one; degrees and the checker use the new key.'], ['Double barline', 'adds a double barline and starts another exercise on the same sheet, with its own key and pickup.'], ['Lines', 'draws a line on the major degrees (IV and V in major; III, V and VI in minor).']] } },
+  { t: ['#gVoice', '#gMic'],
+    es: { h: 'Elige la voz', l: [['S A T B', 'soprano, alto, tenor y bajo; cada voz tiene su color. También con las teclas 1, 2, 3 y 4.'], ['🎤 Dictar notas', 'di la nota y la octava, por ejemplo «sol 4»; también «alto», «negra», «silencio» o «deshacer». Funciona en los navegadores que permiten dictado.']] },
+    en: { h: 'Choose the voice', l: [['S A T B', 'soprano, alto, tenor and bass; each voice has its own color. You can also use keys 1, 2, 3 and 4.'], ['🎤 Dictate notes', 'say the note and the octave, for example “G 4”; also “alto”, “quarter”, “rest” or “undo”. It works in browsers that support dictation.']] } },
+  { t: ['#tDur', '#bRest', '#tAcc'],
+    es: { h: 'Figura, silencio y alteración', p: ['Elígelos antes de escribir la nota.'],
+      l: [['♩ ▾', 'figura: de redonda a semicorchea, con puntillo y tresillos.'], ['Silencio', 'escribe un silencio de la figura elegida.'], ['♯♭ ▾', 'alteración: doble bemol, bemol, becuadro, sostenido o doble sostenido, para notas fuera de la armadura. «Mantener» deja la alteración activa para la siguiente nota; toca la alteración elegida otra vez para quitarla.']] },
+    en: { h: 'Note value, rest and accidental', p: ['Choose them before writing the note.'],
+      l: [['♩ ▾', 'note value: from whole note to sixteenth note, dotted notes and triplets.'], ['Rest', 'writes a rest of the chosen value.'], ['♯♭ ▾', 'accidental: double flat, flat, natural, sharp or double sharp, for notes outside the key signature. “Keep” leaves the accidental active for the next note; tap the chosen accidental again to remove it.']] } },
+  { t: ['#viewport'],
+    es: { h: 'Escribe en el pentagrama', p: ['Haz clic en el pentagrama, a la altura de la nota. El compás sombreado indica dónde va el siguiente acorde: el primer clic crea un acorde nuevo y, después, haz clic sobre el acorde que quieras completar con otra voz.'],
+      l: [['Borrar', 'haz clic otra vez sobre la misma nota o usa clic derecho.'], ['Ritmo propio por voz', 'elige una figura y haz clic en esa voz: una figura más corta divide el acorde; una más larga (blanca sobre dos negras) ocupa los acordes siguientes, que deben estar vacíos en esa voz.']] },
+    en: { h: 'Write on the staff', p: ['Click on the staff at the pitch of the note. The shaded measure shows where the next chord goes: the first click creates a new chord and then you click on the chord you want to complete with another voice.'],
+      l: [['Erase', 'click the same note again or right-click.'], ['Own rhythm per voice', 'choose a note value and click on that voice: a shorter value splits the chord; a longer one (a half note over two quarters) takes the following chords, which must be empty in that voice.']] } },
+  { t: ['#tMode'],
+    es: { h: 'Herramientas del pentagrama', p: ['Este menú («Escribir ▾») cambia lo que hace cada clic:'],
+      l: [['Escribir', 'pone notas.'], ['Cambiar figura', 'cambia la figura de un acorde ya escrito.'], ['Borrar nota', 'borra una nota.'], ['Borrar acorde', 'borra el acorde completo.'], ['Escuchar desde aquí', 'toca un compás y la app empieza a sonar desde ahí.'], ['Ligadura', 'une una nota con la siguiente de la misma altura, también de un compás al siguiente.'], ['Lápiz ✎', 'escribe a mano (siguiente paso).']] },
+    en: { h: 'Staff tools', p: ['This menu («Write ▾») changes what each click does:'],
+      l: [['Write', 'places notes.'], ['Change note value', 'changes the note value of a chord already written.'], ['Erase note', 'erases a note.'], ['Erase chord', 'erases the whole chord.'], ['Play from here', 'click a measure and the app starts playing from there.'], ['Tie', 'joins a note to the next one of the same pitch, also across a barline.'], ['Pen ✎', 'handwriting (next step).']] } },
+  { t: ['#tMode'],
+    es: { h: 'Escribir a mano (iPad y tabletas)', p: ['Elige «Lápiz ✎», escoge la voz y dibuja la nota sobre el compás sombreado o sobre un acorde. Cuando haces una pausa, la app reconoce la figura y la escribe.'],
+      l: [['Cabeza', 'óvalo vacío para blanca o redonda; relleno para negra o corchea.'], ['Plica', 'una raya vertical.'], ['Corchete', 'una curva corta al final de la plica: una para la corchea, dos para la semicorchea.'], ['Punto', 'a la derecha de la cabeza, para el puntillo.']], p2: ['Un toque suelto funciona como un clic. Si se equivoca, pulsa «Deshacer».'] },
+    en: { h: 'Handwriting (iPad and tablets)', p: ['Choose «Pen ✎», pick the voice and draw the note over the shaded measure or over a chord. When you pause, the app recognizes the note value and writes it.'],
+      l: [['Head', 'empty oval for a half or whole note; filled for a quarter or eighth.'], ['Stem', 'a vertical line.'], ['Flag', 'a short curve at the end of the stem: one for an eighth, two for a sixteenth.'], ['Dot', 'to the right of the head, for a dotted note.']], p2: ['A single tap works like a click. If it gets it wrong, press “Undo”.'] } },
+  { t: ['#tDyn', '#tRpt'],
+    es: { h: 'Dinámicas y repeticiones', p: ['En los dos menús, elige la marca y luego haz clic en un acorde del compás donde va.'],
+      l: [['mf ▾', 'dinámica: pp, p, mp, mf, f, ff, fp, sfz, cresc. y dim.; la ✕ la quita.'], ['‖: :‖ ▾', 'repeticiones: inicio y fin de repetición, casillas 1 y 2, Segno, Coda, Fine, To Coda, D.C. y D.S. (con «al Fine» o «al Coda»); la última opción quita las marcas del compás.']] },
+    en: { h: 'Dynamics and repeats', p: ['In both menus, choose the mark and then click on a chord in the measure where it goes.'],
+      l: [['mf ▾', 'dynamics: pp, p, mp, mf, f, ff, fp, sfz, cresc. and dim.; the ✕ removes it.'], ['‖: :‖ ▾', 'repeats: repeat start and end, 1st and 2nd endings, Segno, Coda, Fine, To Coda, D.C. and D.S. (with “al Fine” or “al Coda”); the last option removes the measure’s marks.']] } },
+  { t: ['#viewport'],
+    es: { h: 'Grado y cifrado de cada acorde', p: ['Debajo de cada acorde hay un recuadro para el grado (cifrado romano) y encima otro para el cifrado americano. Haz clic en uno para abrir su selector.'],
+      l: [['Grado', 'elige el grado, la inversión (6, 6/4) o la séptima (7, 6/5, 4/3, 4/2); también dominantes secundarias como V/V, sexta aumentada (It, Fr, Ger) y napolitana.'], ['Cifrado americano', 'elige la fundamental, el tipo de acorde (mayor, m, dim, aug, 7, maj7, m7, m7♭5, dim7…) y el bajo si está invertido, por ejemplo C/E.']] },
+    en: { h: 'Degree and chord symbol of each chord', p: ['Under each chord there is a box for the degree (Roman numeral) and above it another for the chord symbol. Click one to open its selector.'],
+      l: [['Degree', 'choose the degree, the inversion (6, 6/4) or the seventh (7, 6/5, 4/3, 4/2); also secondary dominants such as V/V, augmented sixths (It, Fr, Ger) and the Neapolitan.'], ['Chord symbol', 'choose the root, the chord type (major, m, dim, aug, 7, maj7, m7, m7♭5, dim7…) and the bass if inverted, for example C/E.']] } },
+  { t: ['#exTabs', '#bUndo', '#bRedo'],
+    es: { h: 'Hojas, deshacer y rehacer',
+      l: [['Hoja · ＋', 'cada hoja tiene su tonalidad, compás y anacrusa. Al descargar salen todas juntas en una sola imagen. «✕ Quitar esta hoja» la elimina.'], ['Deshacer / Rehacer', 'también con Ctrl+Z y Ctrl+Y.']] },
+    en: { h: 'Sheets, undo and redo',
+      l: [['Sheet · ＋', 'each sheet has its own key, time signature and pickup. When you download, all of them come out together in one image. “✕ Remove this sheet” deletes it.'], ['Undo / Redo', 'also with Ctrl+Z and Ctrl+Y.']] } },
+  { t: ['#gPlay'],
+    es: { h: 'Escucha tu ejercicio', l: [['▶ Escuchar', 'reproduce las cuatro voces.'], ['Instrumento', 'sonidos sintetizados o de muestras reales (estos necesitan internet).'], ['Tempo', 'en negras por minuto.'], ['Desde / hasta', 'el compás donde empezar y donde terminar; si los dejas vacíos, suena todo.']] },
+    en: { h: 'Listen to your exercise', l: [['▶ Play', 'plays the four voices.'], ['Instrument', 'synthesized sounds or real samples (these need internet).'], ['Tempo', 'in quarter notes per minute.'], ['From / to', 'the measure to start and to end at; if empty, everything plays.']] } },
+  { t: ['#gCheck'],
+    es: { h: 'Revisar errores', p: ['Señala posibles errores de conducción de voces: quintas y octavas paralelas o directas, cruce y superposición de voces, espaciamiento y registro.', 'No resuelve el ejercicio: te muestra lo que conviene revisar y tú decides. Si el docente la desactivó para un ejercicio, no estará disponible.'] },
+    en: { h: 'Check for errors', p: ['It points out possible voice-leading errors: parallel or direct fifths and octaves, voice crossing and overlap, spacing and range.', 'It does not solve the exercise: it shows what is worth reviewing and you decide. If your teacher turned it off for an exercise, it will not be available.'] } },
+  { t: ['#gDeliver'],
+    es: { h: 'Entrega tu trabajo', p: ['Antes de descargar, revisa que tu nombre, grupo y fecha estén escritos.'],
+      l: [['Descargar imagen (PNG)', 'es lo que se sube a la tarea. Lleva el ejercicio incrustado: súbelo tal cual, sin editarlo ni convertirlo.'], ['Imprimir / guardar PDF', 'abre la impresión para guardar en PDF o imprimir.'], ['Descargar MusicXML', 'para abrir el ejercicio en MuseScore, Finale, Sibelius o Dorico.']] },
+    en: { h: 'Hand in your work', p: ['Before downloading, make sure your name, group and date are filled in.'],
+      l: [['Download image (PNG)', 'this is what you upload to the assignment. It has the exercise embedded: upload it as it is, without editing or converting it.'], ['Print / save PDF', 'opens printing so you can save as PDF or print.'], ['Download MusicXML', 'to open the exercise in MuseScore, Finale, Sibelius or Dorico.']] } },
+  { t: ['#gSave', '#rLoad'],
+    es: { h: 'Continuar después y cargar ejercicios', p: ['Además, la página guarda tu avance automáticamente en este navegador.'],
+      l: [['Guardar trabajo', 'descarga un archivo .json para seguir luego.'], ['Abrir trabajo', 'abre ese .json o un PNG descargado de esta página.'], ['Cargar ejercicio', 'pega el código que dejó el docente y pulsa Cargar.'], ['Reiniciar este ejercicio', 'borra todo y desbloquea las voces para empezar uno propio.']] },
+    en: { h: 'Continue later and load exercises', p: ['The page also saves your progress automatically in this browser.'],
+      l: [['Save work', 'downloads a .json file so you can continue later.'], ['Open work', 'opens that .json or a PNG downloaded from this page.'], ['Load exercise', 'paste the code your teacher left and press Load.'], ['Reset this exercise', 'clears everything and unlocks the voices to start your own.']] } },
+  { t: ['#board', '#teacher', '#mapa'],
+    es: { h: 'Pizarra, modo docente y mapa', l: [['Pizarra de notas', 'para hacer borradores con lápiz y borrador; no se incluye en la entrega.'], ['Modo docente', 'los profesores crean aquí el código de un ejercicio (voces dadas, bloqueos, ejercicio solo de cifrado) y revisan entregas con «Abrir trabajo».'], ['Mapa de progresiones', 'qué grado suele seguir a cuál, en modo mayor y menor, para elegir tus acordes.']] },
+    en: { h: 'Whiteboard, teacher mode and progression map', l: [['Notes whiteboard', 'for drafts with a pen and an eraser; it is not included in what you hand in.'], ['Teacher mode', 'teachers create the exercise code here (given voices, locks, chord-symbols-only exercise) and review submissions with “Open work”.'], ['Map of harmonic progressions', 'which degree usually follows which, in major and minor, to help you choose your chords.']] } },
+  { mid: 1, last: 1,
+    es: { h: '¡Listo!', p: ['Ya conoces las herramientas. Empieza eligiendo tonalidad y compás, y escribe tu primer acorde.', 'Cuando quieras repasar, pulsa «📖 Tutorial», arriba a la derecha.'] },
+    en: { h: 'All set!', p: ['You now know the tools. Start by choosing a key and a time signature, and write your first chord.', 'Whenever you want a refresher, press «📖 Tutorial», top right.'] } }
+];
+var TUT_I = 0, TUT_OPEN = false;
+var TUT_TXT = {
+  es: { step: 'Paso', of: 'de', prev: '◀ Anterior', next: 'Siguiente ▶', done: 'Empezar a escribir', start: 'Comenzar el recorrido', skip: 'Saltar el tutorial', close: 'Cerrar el tutorial' },
+  en: { step: 'Step', of: 'of', prev: '◀ Back', next: 'Next ▶', done: 'Start writing', start: 'Start the tour', skip: 'Skip the tutorial', close: 'Close the tutorial' }
+};
+function tutEl(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function tutClear() { Array.prototype.forEach.call(document.querySelectorAll('.tut-hl'), function (e) { e.classList.remove('tut-hl'); }); }
+function tutRender() {
+  var st = TUT_STEPS[TUT_I], L = LANG === 'en' ? 'en' : 'es', tx = TUT_TXT[L], c = st[L], box = $('tutC'), n = TUT_STEPS.length;
+  box.innerHTML = '';
+  var top = tutEl('div', 'tn');
+  top.appendChild(tutEl('span', '', st.mid ? '' : tx.step + ' ' + TUT_I + ' ' + tx.of + ' ' + (n - 2)));
+  var x = tutEl('button', 'tx', '✕'); x.type = 'button'; x.title = tx.close; x.setAttribute('aria-label', tx.close); x.addEventListener('click', tutClose); top.appendChild(x);
+  box.appendChild(top);
+  if (!st.mid) { var bar = tutEl('div', 'tbar'), fill = document.createElement('i'); fill.style.width = (TUT_I / (n - 2) * 100) + '%'; bar.appendChild(fill); box.appendChild(bar); }
+  var body = tutEl('div', 'tbody');
+  var h = tutEl('h3', '', c.h); h.id = 'tutT'; body.appendChild(h);
+  (c.p || []).forEach(function (t) { body.appendChild(tutEl('p', '', t)); });
+  if (c.l) {
+    var ul = document.createElement('ul');
+    c.l.forEach(function (it) { var li = document.createElement('li'); li.appendChild(tutEl('span', 'tc', it[0])); li.appendChild(tutEl('span', '', it[1])); ul.appendChild(li); });
+    body.appendChild(ul);
+  }
+  (c.p2 || []).forEach(function (t) { body.appendChild(tutEl('p', '', t)); });
+  box.appendChild(body);
+  var ft = tutEl('div', 'tf'), sk = tutEl('button', 'tskip', st.last ? '' : tx.skip); sk.type = 'button';
+  if (st.last) sk.style.visibility = 'hidden'; else sk.addEventListener('click', tutClose);
+  ft.appendChild(sk);
+  var tb = tutEl('div', 'tb');
+  if (TUT_I > 0) { var pv = tutEl('button', '', tx.prev); pv.type = 'button'; pv.addEventListener('click', function () { tutGo(TUT_I - 1); }); tb.appendChild(pv); }
+  var nx = tutEl('button', 'big', TUT_I === 0 ? tx.start : st.last ? tx.done : tx.next); nx.type = 'button'; nx.id = 'tutN';
+  nx.addEventListener('click', function () { if (st.last) tutClose(); else tutGo(TUT_I + 1); }); tb.appendChild(nx);
+  ft.appendChild(tb); box.appendChild(ft);
+}
+function tutShowTargets() {
+  tutClear();
+  var st = TUT_STEPS[TUT_I]; if (!st.t) return;
+  var els = [];
+  st.t.forEach(function (s) { var e = document.querySelector(s); if (e) { e.classList.add('tut-hl'); els.push(e); } });
+  if (!els.length) return;
+  var r = els[0].getBoundingClientRect(), y = window.pageYOffset, H = window.innerHeight;
+  var inBar = !!els[0].closest('#qbar');
+  if (r.top >= (inBar ? 0 : 64) && r.bottom <= H * 0.52) return;
+  var want = r.top + y - 76;
+  try { window.scrollTo({ top: Math.max(0, want), behavior: 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, want)); }
+}
+function tutGo(i) {
+  TUT_I = Math.max(0, Math.min(TUT_STEPS.length - 1, i));
+  var st = TUT_STEPS[TUT_I], m = $('tutM');
+  m.classList.toggle('mid', !!st.mid); m.hidden = false; TUT_OPEN = true;
+  if (typeof closeDD === 'function') closeDD(); if (typeof closePalette === 'function') closePalette();
+  tutRender(); tutShowTargets();
+  if (st.mid) { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); } }
+  var nb = $('tutN'); if (nb) { try { nb.focus({ preventScroll: true }); } catch (e) { nb.focus(); } }
+}
+function tutOpen() { tutMark(); tutGo(0); }
+function tutClose() { $('tutM').hidden = true; TUT_OPEN = false; tutClear(); tutMark(); }
+function tutMark() { try { localStorage.setItem(TUT_KEY, '1'); } catch (e) { } }
+function tutRefresh() { if (TUT_OPEN) tutRender(); }
+function tutMaybe() {
+  var seen = false;
+  try { seen = localStorage.getItem(TUT_KEY) === '1'; } catch (e) { seen = !!window.__tutShown; }
+  if (seen) return;
+  window.__tutShown = 1; tutOpen();
+}
+$('bTut').addEventListener('click', tutOpen);
+document.addEventListener('keydown', function (e) {
+  if (!TUT_OPEN) return;
+  var tg = e.target && e.target.tagName, typing = tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT';
+  if (e.key === 'Escape') { tutClose(); e.stopPropagation(); }
+  else if (typing) return;
+  else if (e.key === 'ArrowRight') { var st = TUT_STEPS[TUT_I]; if (st.last) tutClose(); else tutGo(TUT_I + 1); }
+  else if (e.key === 'ArrowLeft') tutGo(TUT_I - 1);
+}, true);
+setTimeout(tutMaybe, 900);
+
 /* ================= dictado por voz ================= */
 var MIC = { rec: null, on: false, lang: 'es-CO' };
 var NOTE_WORDS = { 'do': 'c', 're': 'd', 'mi': 'e', 'fa': 'f', 'sol': 'g', 'la': 'a', 'si': 'b' };
@@ -3003,7 +3197,7 @@ try {
 } catch (e) { }
 refresh();
 if (location.hash.indexOf('#ej=') === 0) loadCode(location.hash);
-window.__lm3 = { measureOrder: measureOrder, T: T, setLang: setLang, penFinish: penFinish, recognizePen: recognizePen, PEN: PEN, SYN: SYN, LEVEL: LEVEL, playNote: playNote, get S() { return S; }, get layout() { return layout; }, ui: ui, onClick: onClick, loadCode: loadCode, runChecks: runChecks, handleSpeech: handleSpeech, EX: EX, exAdd: exAdd, exSwitch: exSwitch, buildExport: buildExport, buildMusicXML: buildMusicXML, PLRN: PLRN, penKnn: penKnn, pfbShow: pfbShow, parseSpeech: parseSpeech };
+window.__lm3 = { get TUT_STEPS() { return TUT_STEPS; }, get TUT_I() { return TUT_I; }, measureOrder: measureOrder, T: T, setLang: setLang, penFinish: penFinish, recognizePen: recognizePen, PEN: PEN, SYN: SYN, LEVEL: LEVEL, playNote: playNote, get S() { return S; }, get layout() { return layout; }, ui: ui, onClick: onClick, loadCode: loadCode, runChecks: runChecks, handleSpeech: handleSpeech, EX: EX, exAdd: exAdd, exSwitch: exSwitch, buildExport: buildExport, buildMusicXML: buildMusicXML, PLRN: PLRN, penKnn: penKnn, pfbShow: pfbShow, parseSpeech: parseSpeech };
 })();
 
 </script>

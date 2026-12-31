@@ -101,3 +101,35 @@ body.pen-on #stage{touch-action:none;cursor:crosshair}
 #tipM .tipb a,#tipM .tipb button{flex:1 1 180px;text-align:center;padding:10px 12px;border-radius:8px;border:1px solid #2a6;background:#2a6;color:#fff;font-size:14px;text-decoration:none;cursor:pointer}
 #tipM .tipb button{background:#fff;color:#164}
 #tipM .tipx{display:block;margin:0 auto;border:0;background:none;color:#555;text-decoration:underline;cursor:pointer;font-size:13px}
+
+#topR{float:right;display:flex;gap:8px;align-items:flex-start;margin:2px 0 0 8px}
+#topR #langSw{float:none;margin:0}
+#bTut{padding:3px 10px;font-size:12px;font-weight:700;border-radius:6px;min-height:0;border-color:#e8590c;color:#b8430a;background:#fff4ec}
+#bTut:hover{background:#ffe6d5}
+
+#tutM{position:fixed;inset:0;z-index:220;display:flex;align-items:flex-end;justify-content:center;padding:8px;pointer-events:none}
+#tutM[hidden]{display:none}
+#tutM.mid{align-items:center;background:rgba(0,0,0,.5);pointer-events:auto;padding:16px}
+.tutc{pointer-events:auto;display:flex;flex-direction:column;background:#fff;border-radius:14px;width:min(580px,100%);max-height:46vh;overflow:hidden;padding:14px 18px 12px;box-shadow:0 10px 34px rgba(0,0,0,.38);border:2px solid #e8590c;font-size:14px;line-height:1.45}
+#tutM.mid .tutc{max-height:88vh;border-width:1px;border-color:#c9d1dc;padding:20px 24px 16px}
+.tutc .tn{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--mut);margin-bottom:6px}
+.tutc .tx{border:0;background:none;font-size:20px;line-height:1;padding:0 4px;color:#555}
+.tutc .tbar{height:4px;background:#e5e9ef;border-radius:3px;margin:0 0 10px;overflow:hidden}
+.tutc .tbar i{display:block;height:100%;background:#e8590c;transition:width .25s}
+.tutc h3{margin:0 0 6px;font-size:17px}
+#tutM.mid .tutc h3{font-size:21px}
+.tutc p{margin:0 0 8px}
+.tutc ul{list-style:none;margin:0 0 6px;padding:0}
+.tutc li{display:flex;gap:8px;align-items:baseline;margin:5px 0}
+.tutc .tc{flex:none;display:inline-block;min-width:34px;padding:1px 7px;border:1px solid #b9c2cf;border-radius:6px;background:#f4f6fa;font-weight:600;font-size:13px;text-align:center;white-space:nowrap}
+.tutc .tf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.tutc .tf .tb{display:flex;gap:6px}
+.tutc .tskip{border:0;background:none;color:#555;text-decoration:underline;padding:4px 2px;font-size:13px}
+.tutc button.big{padding:7px 16px}
+.tut-hl{outline:3px solid #e8590c!important;outline-offset:3px;border-radius:8px;animation:tutp 1.4s ease-in-out infinite}
+@keyframes tutp{0%,100%{outline-color:#e8590c}50%{outline-color:#ffb27d}}
+@media (prefers-reduced-motion:reduce){.tut-hl{animation:none}}
+@media print{#tutM,#topR{display:none!important}}
+
+.tutc .tbody{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+.tutc .tn,.tutc .tbar,.tutc .tf{flex:none}
