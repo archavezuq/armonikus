@@ -10,7 +10,7 @@
 </head>
 <body>
 <div id="app">
-  <div id="topR"><button id="bTut" type="button" title="Ver el tutorial de Armonikus">📖 Tutorial</button><div id="langSw" role="group" aria-label="Language"><button data-l="es" class="on" title="Español">ES</button><button data-l="en" title="English">EN</button></div></div>
+  <div id="topR"><button id="bTut" data-goatcounter-click="armonikus-tutorial" type="button" title="Ver el tutorial de Armonikus">📖 Tutorial</button><div id="langSw" role="group" aria-label="Language"><button data-l="es" class="on" title="Español">ES</button><button data-l="en" title="English">EN</button></div></div>
   <h1>Armonikus <span style="font-weight:400;color:var(--mut)">· Escritura a cuatro voces (SATB)</span></h1>
   <p class="sub">Desarrollado por Mtro. Andrés Chávez. Escribe tu ejercicio, descárgalo y súbelo en la tarea.</p>
 
@@ -54,9 +54,9 @@
       <div class="grp" id="gMic"><span class="t">Voz</span><div class="b"><button id="bMic" title="Dicta la nota y la altura, por ejemplo «sol 4». También: «alto», «negra», «silencio», «deshacer»">🎤 Dictar notas</button><select id="sMicLang" title="Idioma del dictado"><option value="es-CO">Español</option><option value="en-US">English</option></select></div></div>
     </div>
     <div class="row">
-      <div class="grp" id="gPlay"><span class="t">Escuchar</span><div class="b"><button id="bPlay">▶ Escuchar</button><select id="sInst" title="Instrumento"></select><label class="chk" title="Negras por minuto">Tempo <input type="number" id="nBpm" min="40" max="160" value="76"></label><label class="chk" title="Deja vacío para escuchar todo el ejercicio">Desde el compás <input type="number" id="nFrom" min="1" max="99" style="width:56px"></label><label class="chk" title="Deja vacío para escuchar hasta el final">hasta <input type="number" id="nTo" min="1" max="99" style="width:56px"></label></div></div>
+      <div class="grp" id="gPlay"><span class="t">Escuchar</span><div class="b"><button id="bPlay" data-goatcounter-click="armonikus-escuchar">▶ Escuchar</button><select id="sInst" title="Instrumento"></select><label class="chk" title="Negras por minuto">Tempo <input type="number" id="nBpm" min="40" max="160" value="76"></label><label class="chk" title="Deja vacío para escuchar todo el ejercicio">Desde el compás <input type="number" id="nFrom" min="1" max="99" style="width:56px"></label><label class="chk" title="Deja vacío para escuchar hasta el final">hasta <input type="number" id="nTo" min="1" max="99" style="width:56px"></label></div></div>
       <div class="grp" id="gCheck"><span class="t">Revisión</span><div class="b"><button id="bCheck">Revisar errores</button></div></div>
-      <div class="grp" id="gDeliver"><span class="t">Entregar</span><div class="b"><button id="bPng" class="big">Descargar imagen (PNG)</button><button id="bPrint">Imprimir / guardar PDF</button><button id="bXml" title="Archivo MusicXML para abrir en MuseScore, Finale, Sibelius, Dorico…">Descargar MusicXML</button></div></div>
+      <div class="grp" id="gDeliver"><span class="t">Entregar</span><div class="b"><button id="bPng" data-goatcounter-click="armonikus-descargar-png" class="big">Descargar imagen (PNG)</button><button id="bPrint" data-goatcounter-click="armonikus-pdf">Imprimir / guardar PDF</button><button id="bXml" data-goatcounter-click="armonikus-musicxml" title="Archivo MusicXML para abrir en MuseScore, Finale, Sibelius, Dorico…">Descargar MusicXML</button></div></div>
       <div class="grp" id="gSave"><span class="t">Continuar después</span><div class="b"><button id="bSave">Guardar trabajo</button><button id="bOpen" title="Abre un archivo .json o un PNG descargado de esta página">Abrir trabajo (.json o PNG)</button><input type="file" id="fOpen" accept=".json,application/json,.png,image/png" hidden></div></div>
     </div>
     <div class="row" id="rLoad">
@@ -207,15 +207,15 @@
 <div id="tipM" hidden role="dialog" aria-modal="true" aria-labelledby="tipMt"><div class="tipc">
   <h3 id="tipMt">☕ ¿Te sirvió Armonikus?</h3>
   <p>Armonikus es gratuito y seguirá siéndolo. Si quieres apoyar su desarrollo y nuevas herramientas de educación musical, puedes invitarme a un café.</p>
-  <div class="tipb"><a id="tipK" href="https://ko-fi.com/archavez" target="_blank" rel="noopener">Invitar un café (Ko-fi)</a><button id="tipB" type="button">Copiar llave Bre-B (Colombia)</button></div>
+  <div class="tipb"><a id="tipK" href="https://ko-fi.com/archavez" data-goatcounter-click="armonikus-ko-fi" target="_blank" rel="noopener">Invitar un café (Ko-fi)</a><button id="tipB" type="button">Copiar llave Bre-B (Colombia)</button></div>
   <button id="tipX" type="button" class="tipx">Ahora no, gracias</button>
 </div></div>
   <footer id="cite">
     <b>Cómo citar:</b> <span id="citeTxt">Chávez Becerra, A. (2026). <i>Armonikus: escritura a cuatro voces (SATB)</i> [Aplicación web]. https://archavezuq.github.io/armonikus/</span>
     <button id="bCite" type="button">Copiar cita</button>
     <div class="small">Desarrollado por Mtro. Andrés Chávez Becerra. Todos los derechos reservados. Pentagramas con <a href="https://www.vexflow.com" target="_blank" rel="noopener">VexFlow</a> (MIT).</div>
-  <div id="more" style="margin-top:8px;font-size:13px"><b>Otras apps del autor:</b> <a href="https://play.google.com/store/apps/details?id=com.archavez.eartraining" target="_blank" rel="noopener">Audikus</a> <span>(entrenamiento auditivo, en Google Play)</span> · <span>Atrile</span> <span>(próximamente)</span></div>
-  <div id="tip" style="margin-top:8px;font-size:13px"><b>☕ ¿Te sirve Armonikus? Invítame a un café:</b> <a href="https://ko-fi.com/archavez" target="_blank" rel="noopener">Ko-fi</a> <span>(desde cualquier país)</span> · <span>Desde Colombia, con Bre-B:</span> <code id="brebKey">@DAVIACB913</code> <button id="bBreb" type="button">Copiar llave</button></div>
+  <div id="more" style="margin-top:8px;font-size:13px"><b>Otras apps del autor:</b> <a href="https://play.google.com/store/apps/details?id=com.archavez.eartraining" data-goatcounter-click="armonikus-audikus" target="_blank" rel="noopener">Audikus</a> <span>(entrenamiento auditivo, en Google Play)</span> · <span>Atrile</span> <span>(próximamente)</span></div>
+  <div id="tip" style="margin-top:8px;font-size:13px"><b>☕ ¿Te sirve Armonikus? Invítame a un café:</b> <a href="https://ko-fi.com/archavez" data-goatcounter-click="armonikus-ko-fi" target="_blank" rel="noopener">Ko-fi</a> <span>(desde cualquier país)</span> · <span>Desde Colombia, con Bre-B:</span> <code id="brebKey">@DAVIACB913</code> <button id="bBreb" data-goatcounter-click="armonikus-bre-b" type="button">Copiar llave</button></div>
   <div style="margin-top:6px;font-size:12px;color:#666">Sonidos «de muestras reales»: banco Musyng Kite (licencia CC BY-SA 3.0), distribuido por <a href="https://github.com/gleitz/midi-js-soundfonts" target="_blank" rel="noopener">midi-js-soundfonts</a>.</div>
   </footer>
 </div>
@@ -227,5 +227,6 @@
 <script>
 /*APP*/
 </script>
+<script data-goatcounter="https://andresch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
